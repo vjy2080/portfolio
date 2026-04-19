@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import "@/styles/home.css";
-import Sidebar from "@/components/Sidebar";
+import "@/styles/animations.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import MainBg from "@/components/MainBg";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -27,9 +30,14 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
         />
       </head>
-      <body className={`${geist.className} antialiased bg-gray-50 dark:bg-gray-900`}>
-        <Sidebar />
-        {children}
+      <body className={`${geist.className} antialiased`}>
+        <MainBg>
+          <Navbar />
+          <main className="flex-1 pt-16 pb-20">
+            {children}
+          </main>
+          <Footer />
+        </MainBg>
       </body>
     </html>
   );

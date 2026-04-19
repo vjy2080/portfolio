@@ -31,7 +31,7 @@ export default function Projects() {
 
     const ProjectCard = ({ project }: { project: Project }) => (
         <div className="my-5 bounce-in-left">
-            <div className="max-w-sm mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="w-sm mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
                 <div className="relative h-48">
                     <Image
                         src={project.imageSrc}
@@ -45,11 +45,11 @@ export default function Projects() {
                     <p className="text-gray-600 mb-4">
                         Usage Technology: {project.technologies}
                     </p>
-                    <div className="flex space-x-4">
+                    <div className="flex items-center gap-4">
                         <Link
                             href={project.gitHubLink}
                             target="_blank"
-                            className="bg-yellow-400 text-gray-900 px-4 py-2 rounded hover:bg-yellow-500 transition-colors"
+                            className="bg-yellow-400 text-gray-900 rounded hover:bg-yellow-500 transition-colors"
                         >
                             GitHub
                         </Link>
@@ -67,9 +67,16 @@ export default function Projects() {
     );
 
     return (
-        <section className="py-16">
-            <h2 className="text-3xl font-bold text-center mb-12">My Projects</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
+        <section className="py-16 h-screen w-screen flex flex-col gap-8 justify-center items-center">
+            <div>
+                 <div className="text-4xl text-center mb-12 swing-in-top-fwd">
+                My Projects
+            </div>
+            <div className="text-2xl text-center mb-16 swing-in-top-fwd">
+                Projects developed by me during my coding journey
+            </div>
+            </div>
+            <div className="flex justify-center items-center flex-wrap gap-8 px-4">
                 {projects.map((project, index) => (
                     <ProjectCard key={index} project={project} />
                 ))}
